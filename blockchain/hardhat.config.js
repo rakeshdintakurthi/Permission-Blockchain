@@ -24,7 +24,7 @@ module.exports = {
       url: process.env.RPC_URL || "https://rpc-amoy.polygon.technology",
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       chainId: 80002,
-      gasPrice: 20000000000, // 20 gwei
+      gasPrice: 35000000000, // 35 gwei — Amoy minimum tip cap is 25 gwei
     },
   },
 

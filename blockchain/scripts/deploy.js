@@ -1,8 +1,9 @@
 // scripts/deploy.js
-// Deploys ConsentManager to the configured network (hardhat, mumbai, etc.)
-// Run: npx hardhat run scripts/deploy.js --network mumbai
+// Deploys ConsentManager to the configured network (hardhat, amoy, etc.)
+// Run: npx hardhat run scripts/deploy.js --network amoy
 
 const { ethers, network } = require("hardhat");
+require("dotenv").config();
 
 async function main() {
   console.log("─────────────────────────────────────────────────");
@@ -10,8 +11,22 @@ async function main() {
   console.log(`  Network : ${network.name}`);
   console.log("─────────────────────────────────────────────────");
 
+  // ── Validate PRIVATE_KEY before anything else ──────────────────────────
+  if (!process.env.PRIVATE_KEY) {
+    throw new Error(
+      "\n❌ PRIVATE_KEY is missing!\n" +
+      "   Create a file called .env in the blockchain/ folder with:\n" +
+      "   RPC_URL=https://rpc-amoy.polygon.technology\n" +
+      "   PRIVATE_KEY=your_wallet_private_key_here\n"
+    );
+  }
+
   // Get the deployer account from Hardhat's configured signers
-  const [deployer] = await ethers.getSigners();
+  const signers = await ethers.getSigners();
+  if (!signers || signers.length === 0) {
+    throw new Error("No signers available. Check your PRIVATE_KEY in blockchain/.env");
+  }
+  const deployer = signers[0];
   console.log(`  Deployer: ${deployer.address}`);
 
   // Check deployer balance to avoid confusing "insufficient funds" errors
